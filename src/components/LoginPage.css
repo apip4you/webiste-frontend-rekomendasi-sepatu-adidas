@@ -1,0 +1,292 @@
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  font-family: inherit;
+}
+
+/* ══ LEFT panel ══ */
+.login-left {
+  flex: 1;
+  background: #0a0a0a;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 56px 52px;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+/* Dark overlay agar teks terbaca */
+.login-left-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15) 0%,
+    rgba(0,0,0,0.25) 40%,
+    rgba(0,0,0,0.72) 100%
+  );
+  z-index: 1;
+}
+
+/* Subtle texture */
+.login-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 80%, rgba(255,255,255,0.04) 0%, transparent 55%);
+  z-index: 2;
+}
+
+/* Three stripes decoration */
+.login-stripes {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  display: flex;
+  gap: 18px;
+  padding-right: 0;
+  opacity: 0.08;
+  z-index: 3;
+}
+
+.login-stripes span {
+  display: block;
+  width: 28px;
+  height: 100%;
+  background: #fff;
+}
+
+.login-left-content {
+  position: relative;
+  z-index: 3;
+}
+
+.login-brand-logo {
+  height: 34px;
+  width: auto;
+  filter: invert(1) brightness(2);
+  margin-bottom: 44px;
+  display: block;
+}
+
+.login-brand-title {
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.0;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.login-brand-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.8;
+  max-width: 300px;
+}
+
+/* ══ RIGHT panel ══ */
+.login-right {
+  width: 500px;
+  flex-shrink: 0;
+  background: #fafaf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 44px;
+  min-height: 100vh;
+}
+
+.login-form-wrap {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #bbb;
+  margin-bottom: 10px;
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: #111;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
+}
+
+.login-subtitle {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+/* ── Google button ── */
+.login-google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1.5px solid #dadce0;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3c4043;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.login-google-btn:hover {
+  background: #f8f9fa;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+}
+
+/* ── Divider ── */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.login-divider span {
+  flex: 1;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.login-divider p {
+  font-size: 10px;
+  color: #bbb;
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Form fields ── */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-field label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.login-field input {
+  border: 1.5px solid #e0e0e0;
+  background: #fff;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #111;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 0;
+}
+
+.login-field input:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+}
+
+.login-field input::placeholder { color: #ccc; }
+
+/* ── Error ── */
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 9px 12px;
+  border-radius: 2px;
+}
+
+/* ── Submit button ── */
+.login-btn {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+}
+
+.login-btn:hover:not(:disabled) { background: #333; }
+.login-btn:disabled { background: #aaa; cursor: not-allowed; }
+
+/* Spinner */
+.login-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Note ── */
+.login-note {
+  font-size: 10px;
+  color: #bbb;
+  margin-top: 20px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.login-note a {
+  color: #888;
+  text-decoration: underline;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .login-page { flex-direction: column; }
+  .login-left { min-height: 280px; padding: 40px 28px; }
+  .login-right { width: 100%; padding: 36px 24px; min-height: auto; }
+  .login-stripes { display: none; }
+}

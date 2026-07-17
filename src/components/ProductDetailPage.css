@@ -1,0 +1,429 @@
+.pdp-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 56px);
+  background: #fff;
+  animation: pdpIn 0.2s ease;
+}
+
+@keyframes pdpIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   PRODUCT BODY
+══════════════════════════════════════ */
+.pdp-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 52% 48%;
+  min-height: 560px;
+}
+
+/* ── Left: image ── */
+.pdp-img-col {
+  background: #f5f5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 56px;
+  border-right: 1px solid #e8e8e8;
+}
+
+.pdp-img {
+  width: 100%;
+  max-width: 480px;
+  height: 400px;
+  object-fit: contain;
+  filter: drop-shadow(6px 12px 32px rgba(0,0,0,0.10));
+  transition: transform 0.4s ease;
+}
+
+.pdp-img-col:hover .pdp-img {
+  transform: scale(1.03) rotate(-2deg);
+}
+
+/* ── Right: info ── */
+.pdp-info-col {
+  padding: 36px 52px 36px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+/* Back */
+.pdp-back {
+  background: none;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: #aaa;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0;
+  width: fit-content;
+  transition: color 0.15s;
+  margin-bottom: 2px;
+}
+
+.pdp-back:hover { color: #000; }
+
+/* Header */
+.pdp-header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pdp-category {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #bbb;
+}
+
+.pdp-name {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #000;
+  line-height: 1.05;
+}
+
+.pdp-subtitle {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* Highlight — kalimat singkat di bawah subtitle, di atas deskripsi */
+.pdp-highlight {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  font-style: italic;
+  line-height: 1.5;
+  padding: 6px 0 0;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 2px;
+}
+
+/* Description */
+.pdp-desc {
+  font-size: 12px;
+  line-height: 1.75;
+  color: #555;
+  max-width: 420px;
+}
+
+/* ── Price row — harga + free shipping satu baris ── */
+.pdp-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pdp-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.pdp-free-ship {
+  font-size: 11px;
+  color: #1a73e8;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ── Field wrapper ── */
+.pdp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Label */
+.pdp-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+/* Size header row */
+.pdp-size-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pdp-size-guide {
+  font-size: 11px;
+  font-weight: 500;
+  color: #1a73e8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Size grid — 6 kolom sesuai referensi */
+.pdp-size-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.pdp-size-btn {
+  border: 1px solid #ddd;
+  background: #fff;
+  padding: 8px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  transition: all 0.12s;
+  font-family: inherit;
+}
+
+.pdp-size-btn:hover { border-color: #000; color: #000; }
+
+.pdp-size-btn.active {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+/* ── CTA row: button + wishlist ── */
+.pdp-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Buy / Select a Size button — sesuai referensi: abu-abu saat belum pilih */
+.pdp-buy-btn {
+  flex: 1;
+  max-width: 260px;
+  background: #c8c8c8;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+
+.pdp-buy-btn:not(.disabled) {
+  background: #1a73e8;
+}
+
+.pdp-buy-btn:not(.disabled):hover {
+  background: #1558b0;
+}
+
+.pdp-buy-btn.disabled {
+  background: #c8c8c8;
+  cursor: not-allowed;
+}
+
+/* Wishlist button */
+.pdp-wish-btn {
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid #ddd;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  transition: border-color 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+
+.pdp-wish-btn:hover { border-color: #000; color: #000; }
+
+/* ══════════════════════════════════════
+   TABS: DETAILS | FEATURES | CARE
+══════════════════════════════════════ */
+.pdp-tabs {
+  border-top: 1px solid #e8e8e8;
+  padding-top: 0;
+  margin-top: 4px;
+}
+
+.pdp-tab-nav {
+  display: flex;
+  border-bottom: 1px solid #e8e8e8;
+  margin-bottom: 0;
+}
+
+.pdp-tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 18px 10px 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #bbb;
+  transition: color 0.15s, border-color 0.15s;
+  margin-bottom: -1px;
+  font-family: inherit;
+  margin-right: 8px;
+}
+
+.pdp-tab-btn:hover { color: #555; }
+
+.pdp-tab-btn.active {
+  color: #000;
+  border-bottom-color: #000;
+}
+
+/* Tab content */
+.pdp-tab-content {
+  padding-top: 14px;
+}
+
+.pdp-tab-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdp-detail-row {
+  display: flex;
+  gap: 20px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.pdp-detail-row:last-child { border-bottom: none; }
+
+.pdp-detail-key {
+  font-size: 10px;
+  font-weight: 700;
+  color: #aaa;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.pdp-detail-val {
+  font-size: 11px;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* Features list */
+.pdp-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.pdp-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #444;
+}
+
+.pdp-feature-dot {
+  width: 5px;
+  height: 5px;
+  background: #000;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   DETAIL PAGE FOOTER
+   Sesuai referensi: logo kiri + 3 kolom
+══════════════════════════════════════ */
+.pdp-footer {
+  border-top: 1px solid #e0e0e0;
+  padding: 28px 52px 16px 44px;
+  background: #fff;
+}
+
+/* Logo */
+.pdp-footer-logo-wrap {
+  margin-bottom: 20px;
+}
+
+.pdp-footer-logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* 3 kolom */
+.pdp-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #ebebeb;
+  margin-bottom: 12px;
+}
+
+.pdp-footer-col-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.pdp-footer-col-text {
+  font-size: 10px;
+  line-height: 1.75;
+  color: #777;
+}
+
+.pdp-footer-copy {
+  font-size: 10px;
+  color: #bbb;
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .pdp-body { grid-template-columns: 50% 50%; }
+  .pdp-img-col { padding: 48px 36px; }
+  .pdp-info-col { padding: 32px 28px; }
+  .pdp-footer { padding: 24px 28px 14px; }
+}
+
+@media (max-width: 768px) {
+  .pdp-body { grid-template-columns: 1fr; }
+  .pdp-img-col {
+    border-right: none;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 36px 24px;
+    min-height: 260px;
+  }
+  .pdp-img { height: 220px; }
+  .pdp-info-col { padding: 24px 20px; }
+  .pdp-name { font-size: 18px; }
+  .pdp-price { font-size: 15px; }
+  .pdp-footer { padding: 20px 20px 14px; }
+  .pdp-footer-cols { grid-template-columns: 1fr; gap: 16px; }
+  .pdp-size-grid { grid-template-columns: repeat(4, 1fr); }
+}

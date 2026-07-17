@@ -1,0 +1,14 @@
+.app {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 80px rgba(0,0,0,0.15);
+}
+
+main {
+  flex: 1;
+}

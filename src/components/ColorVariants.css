@@ -1,0 +1,93 @@
+.cv-section {
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+}
+
+.cv-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cv-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px 16px;
+  border-right: 1px solid #ddd;
+  transition: filter 0.15s;
+}
+
+.cv-card:last-child { border-right: none; }
+.cv-card:hover { filter: brightness(0.95); }
+
+/* Image */
+.cv-img-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 160px;
+}
+
+.cv-img-wrap img {
+  width: 100%;
+  max-width: 200px;
+  height: 140px;
+  object-fit: contain;
+  filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.1));
+  transition: transform 0.28s ease;
+}
+
+.cv-card:hover .cv-img-wrap img {
+  transform: scale(1.07) rotate(-3deg);
+}
+
+/* Info block — nama + sublabel + harga */
+.cv-info {
+  width: 100%;
+  text-align: center;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cv-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #222;
+}
+
+.cv-sublabel {
+  font-size: 9px;
+  color: #aaa;
+  letter-spacing: 0.04em;
+}
+
+.cv-desc {
+  font-size: 9px;
+  color: #888;
+  line-height: 1.5;
+  margin-top: 4px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.cv-price {
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  margin-top: 3px;
+}
+
+@media (max-width: 600px) {
+  .cv-inner { grid-template-columns: repeat(2, 1fr); }
+  .cv-card:nth-child(2) { border-right: none; }
+  .cv-card:nth-child(3) { border-top: 1px solid #ddd; }
+  .cv-card:nth-child(4) { border-top: 1px solid #ddd; border-right: none; }
+}
